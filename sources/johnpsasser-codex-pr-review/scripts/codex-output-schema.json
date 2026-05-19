@@ -1,0 +1,81 @@
+{
+  "type": "object",
+  "properties": {
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": "Short title summarizing the issue (keep under 80 chars)"
+          },
+          "body": {
+            "type": "string",
+            "description": "Detailed explanation of the issue with suggested fix"
+          },
+          "confidence_score": {
+            "type": "number",
+            "description": "How confident the reviewer is that this is a real issue (0-1)"
+          },
+          "priority": {
+            "type": "integer",
+            "description": "0=info, 1=low, 2=medium, 3=high"
+          },
+          "code_location": {
+            "type": "object",
+            "properties": {
+              "path": {
+                "type": "string",
+                "description": "Relative file path from repo root"
+              },
+              "start_line": {
+                "type": "integer",
+                "description": "Starting line number of the issue"
+              },
+              "end_line": {
+                "type": "integer",
+                "description": "Ending line number of the issue"
+              }
+            },
+            "required": ["path", "start_line", "end_line"],
+            "additionalProperties": false
+          },
+          "status": {
+            "type": "string",
+            "enum": ["new", "persisting"],
+            "description": "Whether this is a new finding or one persisting from a prior review. Use 'new' for initial reviews."
+          }
+        },
+        "required": ["title", "body", "confidence_score", "priority", "code_location", "status"],
+        "additionalProperties": false
+      }
+    },
+    "overall_correctness": {
+      "type": "string",
+      "enum": ["patch is correct", "patch is incorrect"],
+      "description": "Overall verdict on the patch correctness"
+    },
+    "overall_explanation": {
+      "type": "string",
+      "description": "Brief explanation of the overall verdict"
+    },
+    "overall_confidence_score": {
+      "type": "number",
+      "description": "Confidence in the overall verdict (0-1)"
+    },
+    "review_iteration": {
+      "type": "integer",
+      "description": "Which review iteration this is (1 = initial, 2+ = follow-up)"
+    },
+    "resolved_prior_findings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Titles of prior review findings that have been resolved. Empty array for initial reviews."
+    }
+  },
+  "required": ["findings", "overall_correctness", "overall_explanation", "overall_confidence_score", "review_iteration", "resolved_prior_findings"],
+  "additionalProperties": false
+}
